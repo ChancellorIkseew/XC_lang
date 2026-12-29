@@ -1,12 +1,14 @@
 # XC spec_ru
 
 ## Базовые типы:
+```
 Char8(uint8_t), Char16(uint16_t), Char32(uint32_t),
 Void, Bool, I8, I16, I32, I64, U8, U16, U32, U64, Size, USize, F32, F64
 NullptrT, Ptr<>, UniquePtr<> (да, UniquePtr базовый, не ошибка)
 Auto - не тип, ключевое слово для автовыведения типов.
 // совместимость платформозависимыми типами с C-legacy
-CChar(платформозависимый char), Short, UShort, Int, UInt, Long, ULong, LongLong, ULongLong 
+CChar(платформозависимый char), Short, UShort, Int, UInt, Long, ULong, LongLong, ULongLong
+```
 ## numeric_cast
 ```
 I32 i = 100;
