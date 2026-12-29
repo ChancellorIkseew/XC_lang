@@ -1,15 +1,16 @@
 XC programming lang
 ```
 spec plan:
-1) keywords
-2) types_variables_casts
-3) memory
-4) functions
-5) structs_and_oop
-6) c_copmatibility
-7) macros
-8) atomic
-9) build
+1)  keywords
+2)  types_and_casts
+3)  variables
+4)  memory
+5)  functions
+7)  structs_and_oop
+8)  c_copmatibility
+9)  macros
+10) atomic
+11) build
 
 later: stdlib xc::
 ```
