@@ -1,0 +1,12 @@
+# project:
+build/
+out/
+
+# logs:
+latest_log.txt
+
+# IDE:
+tools/
+.vscode/
+.vs/
+
