@@ -121,35 +121,36 @@ cxpr I32 c = 3;
 ```
 nullptr неявно приводится к любому Ptr, FnPtr.
 ```
-## numeric_cast
+## с_cast
 ```
 I32 i = 100;
-USize usize = USize(i); // Оба типа должны быть numeric/character/Bool.
+USize usize = c_cast<USize>(i); // Оба типа должны быть numeric/character/Bool.
 // Транслируется в C-style cast. Точно повторяет его поведение.
 ```
-## clamp_cast
+## constructor_cast (Rust-like)
+- Пишется через обычный вызов конструктора, не имеет своего ключевого слова.
 ```
 F64 f = 1e20;
-I32 i = clamp_cast<I32>(f); // Применимо к любым numeric и character типам.
-// Но реальный смысл имеет только при преобразовании floating -> integer/character.
-// зажимает число в границы [MIN, MAX], NaN превращает в 0. Аналогично Rust "f as i32".
+I32 i = I32(f); // Оба типа должны быть numeric/character/Bool.
+// Реальный смысл имеет только при преобразовании floating -> integer/character/Bool.
+// Зажимает число в границы [MIN, MAX], NaN превращает в 0. Аналогично Rust "f as i32".
 // -Inf -> MIN, +Inf -> MAX, NaN -> 0
 ```
 ## ptr_cast (C++ reinterpret_cast)
 ```
-Ptr<Char8> ptr1 = nullptr;
+Ptr<Char8> ptr1 = NULLPTR;
 Ptr<U8> ptr2 = ptr_cast<Ptr<U8>>(ptr1); // Оба типа должны быть указателями.
-Ptr<mut Char16> ptr3 = nullptr;
+Ptr<mut Char16> ptr3 = NULLPTR;
 Ptr<mut U16> ptr4 = ptr_cast<Ptr<mut U16>>(ptr1);
 // Не допускается изменение константности "Ptr<T> <-> Ptr<mut U>"/"Ptr<T> <-> mut Ptr<U>".
 // Преобразование Ptr <-> FnPtr не допускается.
 // Любые преобразования с FnPtr на входе или выходе не допускаются.
 // При работе с полиморфными типами не гарантируется валидность возвращаемого указателя.
 ```
-## bit_cast
+## xc::bit_cast (стандартная библиотека, не встроено в язык)
 ```
 F32 f = 0.0;
-I32 i = bit_cast<I32>(f); // Типы должны иметь одинаковый размер и тривиально копироваться.
+I32 i = xc::bit_cast<I32>(f); // Типы должны иметь одинаковый размер и тривиально копироваться.
 // Реализовать через "memcpy(&dst, &src, sizeof(T))". Не через C-style cast!!!
 ```
 ## mut_cast
@@ -164,7 +165,7 @@ mut BigData& bd2 = mut_cast<mut BigData&>(bd1);
 ## int<->ptr cast
 ```
 mut USize usize = 1000;
-mut Ptr<U8> ptr = nullptr;
+mut Ptr<U8> ptr = NULLPTR;
 usize = ptr.to_int<USize>();
 ptr = Ptr::from_int(usize);
 ```
