@@ -47,7 +47,7 @@ mut, private, always, fields, self, super, virtual, override, final;
 c_cast, ptr_cast, mut_cast;
 nodiscard, fallthrough, likely, unlikely;
 Auto; // Ключевое слово для автовыведения типов. Пишется с большой буквы.
-// Эти слова(указаны выше) должны иметь отдельный цвет в IDE:
+// Эти слова(указаны ниже) должны иметь отдельный цвет в IDE:
 if, else, elif, for, do, while, switch, match, case, break, return, continue, default, goto;
 ```
 Зарезервировано:

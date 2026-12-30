@@ -16,7 +16,7 @@ c_void
 ```
 ## Базовые типы:
 ```
-boolean: Bool // В язык встроены константы TRUE, FASLE. (spec_keywords)
+boolean: Bool // В язык встроены константы TRUE, FALSE. (spec_keywords)
 character: Char8(U8), Char16(U16), Char32(U32)
 integer: I8, I16, I32, I64, U8, U16, U32, U64, ISize, USize,
     // Совместимость с платформозависимыми integer типами C-legacy.
@@ -167,6 +167,6 @@ mut Ptr<U8> ptr = NULLPTR;
 usize = ptr.to_int<USize>();
 ptr = Ptr::from_int(usize);
 ```
-## dynamic_cast
+## `base.as<Derived>` (C++ dynamic_cast)
 - Применимо только к полиморфным типам.
 - вынесено в structs_and_opp. 
