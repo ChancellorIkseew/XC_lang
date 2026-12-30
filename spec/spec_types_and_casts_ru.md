@@ -73,12 +73,12 @@ cxpr I32 c = 3;
 - Неявные преобразования литералов возможны.
 ## Неявные преобразования литералов
 ```
-NullptrT неявно приводится к любому Ptr, FnPtr.
+nullptr неявно приводится к любому Ptr, FnPtr.
 ```
 ## numeric_cast
 ```
 I32 i = 100;
-USize usize = USize(i); // Оба типа должны быть numeric/charecter/Bool.
+USize usize = USize(i); // Оба типа должны быть numeric/character/Bool.
 // Транслируется в C-style cast. Точно повторяет его поведение.
 ```
 ## clamp_cast
@@ -86,8 +86,7 @@ USize usize = USize(i); // Оба типа должны быть numeric/charect
 F64 f = 1e20f;
 I32 i = clamp_cast<I32>(f); // Применимо к любым numeric и character типам.
 // Но реальный смысл имеет только при преобразовании floating -> integer/character.
-// Создаёт защиту аналогично Rust "f as i32". NaN превращается в 0.
-// Inf превращается в максимальное допустимое значение.
+// зажимает число в границы [MIN, MAX], NaN превращает в 0. Аналогично Rust "f as i32".
 ```
 ## ptr_cast (C++ reinterpret_cast)
 ```
