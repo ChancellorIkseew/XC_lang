@@ -4,8 +4,8 @@
 ```
 boolean
 numeric { integer floating }
-character // не подтип numeric
-c_pointer { pointer, fn_pointer } // не подтип numeric
+character // не поддатегория numeric
+c_pointer { pointer, fn_pointer } // не подкатегория numeric
 c_void
 //
 // Ссылки(T&, mut T&) не являются объектами и не имеют отдельной категории типа.
@@ -31,6 +31,7 @@ Auto - не тип, ключевое слово для автовыведени�
 ## Литералы
 ```
 Литерал nullptr имеет тип NullptrT категории c_pointer.
+nullptr неявно преобразуется в свои подкатегории Ptr pointer FnPtr fn_pointer
 Литералы true, false имеют тип Bool категории boolean.
 Строковые литералы имеют тип Ptr<Char8> категории pointer. // Подробнее в spec_string
 Остальные литералы только относятся к категориям, но не имеют типов.
