@@ -9,20 +9,26 @@ floating
 character // не подтип numeric
 pointer // не подтип numeric
 fn_pointer // не подтип pointer
+c_void
 //
-// Ссылки не являются объектами и не имеют отдельной категории типа.
+// Ссылки(T&, mut T&) не являются объектами и не имеют отдельной категории типа.
 // Тип берётся от объекта, на который указывает ссылка.
 // Категории типов не являются ключевыми словами языка.
 ```
 ## Базовые типы:
 ```
-Char8(uint8_t), Char16(uint16_t), Char32(uint32_t),
-Void, Bool, I8, I16, I32, I64, U8, U16, U32, U64, Size, USize, F32, F64
-NullptrT, Ptr<T>, UniquePtr<T> (да, UniquePtr базовый, не ошибка), FnPtr<T(Args...)>
-// Указатели не считаются числовым типом.
+boolean: Bool
+character: Char8(U8), Char16(U16), Char32(U32)
+integer: I8, I16, I32, I64, U8, U16, U32, U64, Size, USize,
+    // Совместимость с платформозависимыми integer типами C-legacy.
+    CChar(платформозависимый char), Short, UShort, Int, UInt, Long, ULong, LongLong, ULongLong
+floating: F32, F64
+pointer: Ptr<T>, NullptrT
+fn_pointer: FnPtr<T(Args...)>
+c_void: Void // полностью идентичен void в C. "Ptr<Void>" - универсальный указатель.
+// Нельзя вызвать ".ref()" и арифметику указателей у "Ptr<Void>". Нельзя создать объект Void.
 Auto - не тип, ключевое слово для автовыведения типов.
-// Совместимость с платформозависимыми типами C-legacy
-CChar(платформозависимый char), Short, UShort, Int, UInt, Long, ULong, LongLong, ULongLong
+// позже решить, в какой категории находится UniquePtr<T>
 ```
 ## using, алиасы
 ```
