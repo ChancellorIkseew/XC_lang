@@ -142,7 +142,7 @@ I32 i = I32(f); // Оба типа должны быть numeric/character/boole
 Ptr<Char8> ptr1 = NULLPTR;
 Ptr<U8> ptr2 = ptr_cast<Ptr<U8>>(ptr1); // Оба типа должны быть pointer.
 Ptr<mut Char16> ptr3 = NULLPTR;
-Ptr<mut U16> ptr4 = ptr_cast<Ptr<mut U16>>(ptr1);
+Ptr<mut U16> ptr4 = ptr_cast<Ptr<mut U16>>(ptr3);
 // Не допускается изменение константности "Ptr<T> <-> Ptr<mut U>"/"Ptr<T> <-> mut Ptr<U>".
 // Преобразование Ptr <-> FnPtr не допускается.
 // Любые преобразования с FnPtr на входе или выходе не допускаются.
