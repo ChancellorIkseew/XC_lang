@@ -12,7 +12,7 @@
 - `\` экранироание строк, продление макроса. (аналогично C)
 - `...` множественные аргументы шаблона.
 - `@` аннотация функций и методов.
-- `#` макрос, стрингификация внутри макроса. (spec_macro)
+- `#` создание и вызов макросов. (spec_macro) Стрингификация передана `nameof`.
 - `##` склейка токенов внутри макроса.
 - `{}`,`;`,`''`,`""` аналогично C.
 - `()` аналогично C + enum(T), наследование.
@@ -41,14 +41,14 @@ NullptrT NULLPTR -> C (void*)0
 ```
 cxpr, inline, forceinline, noinline, static, extern, template;
 unsafe, rawpointers;
-typeof, sizeof, addrof, alignof, alignas;
+nameof, typeof, sizeof, addrof, alignof, alignas;
 struct, using, enum, namespace, interface;
-mut, private, always, fields, self, super, virtual, override, final;
+mut, private, always, oper, fields, self, super, virtual, override, final;
 c_cast, ptr_cast, mut_cast;
 nodiscard, fallthrough, likely, unlikely;
 Auto; // Ключевое слово для автовыведения типов. Пишется с большой буквы.
 // Эти слова(указаны ниже) должны иметь отдельный цвет в IDE:
-if, else, elif, for, do, while, switch, match, case, break, return, continue, default, goto;
+if, else, elif, for, do, while, switch, case, break, return, continue, default, goto;
 ```
 Зарезервировано:
 ```
@@ -56,6 +56,7 @@ throw, throws; // Если исключения будут реализован�
 co_return; // Если корутины будут реализованы.
 concept, trait, trait_cast; // Если будут реализованы.
 restrict; // Если будет разрешён.
+match; // Если будет реализован pattern matching
 $; // Может потребоваться как спецсимвол для чего-то.
 //----------------------------------------
 const, class, auto, typedef, public, protected, static_cast, const_cast, dynamic_cast,
