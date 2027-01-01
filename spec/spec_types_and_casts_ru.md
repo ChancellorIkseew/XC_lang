@@ -166,13 +166,6 @@ mut BigData& bd2 = mut_cast<mut BigData&>(bd1);
 // Модификация данных, которые изначально были созданы как константные, остаётся UB — как в C и C++.
 // Явно прослеживаемая передача аргументом cxpr - ошибка компиляции.
 ```
-## int<->ptr cast
-```
-mut USize usize = 1000;
-mut Ptr<U8> ptr = NULLPTR;
-usize = ptr.to_int<USize>();
-ptr = Ptr::from_int(usize);
-```
 ## `base.as<Derived>` (C++ dynamic_cast)
 - Применимо только к полиморфным типам.
 - вынесено в structs_and_oop. 
